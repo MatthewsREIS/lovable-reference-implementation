@@ -1,2 +1,3 @@
-# lovable-reference-implementation
-Reference Lovable implementation for builder apps demonstrating auth and API integration
+# Welcome to your Lovable project
+
+TODO: Document your project here
