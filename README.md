@@ -67,7 +67,7 @@ App builders import `useQuery` / `useMutation` / `useSuspenseQuery` directly fro
 
 ---
 
-## Installation
+## Getting started
 
 ### For Humans
 
