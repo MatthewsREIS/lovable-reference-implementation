@@ -81,12 +81,16 @@ cp .env.example .env.local
 npm run dev
 ```
 
-| Variable | Purpose |
-|---|---|
-| `VITE_OKTA_ISSUER` | Base Okta domain, e.g. `https://your-org.okta.com` — **no** `/oauth2/default` suffix. Uses the Org Authorization Server. |
-| `VITE_OKTA_CLIENT_ID` | Okta OIDC public client ID. |
-| `VITE_OKTA_REDIRECT_URI` | Where Okta sends the user after consent. Must match the Okta app's Sign-in redirect URI. Locally: `http://localhost:3000/api/auth/callback/okta` — same path the nextjs sibling uses, so one Okta app config covers both repos. |
-| `VITE_GRAPHQL_API_URL` | Browser-reachable GraphQL endpoint. |
+Get the values from the Matthews portal — visit [portal.matthews.com/console/builder/apps](https://portal.matthews.com/console/builder/apps), choose your app, and copy the values from the configuration screen.
+
+| Variable | Required | Purpose |
+|---|---|---|
+| `VITE_OKTA_ISSUER` | yes | Base Okta domain, e.g. `https://your-org.okta.com` — **no** `/oauth2/default` suffix. Uses the Org Authorization Server. |
+| `VITE_OKTA_CLIENT_ID` | yes | Okta OIDC public client ID. |
+| `VITE_GRAPHQL_API_URL` | yes | Browser-reachable GraphQL endpoint. |
+| `VITE_OKTA_REDIRECT_URI` | no | Where Okta sends the user after consent. Defaults to `${origin}/api/auth/callback/okta` — same path the nextjs sibling uses, so one Okta app config covers both repos. Override only if you need a different path. |
+
+If any required variable is missing, the app renders a helpful "Configuration required" screen at startup instead of a blank page.
 
 If you don't own the Okta tenant, ask whoever administers it for `VITE_OKTA_ISSUER` and `VITE_OKTA_CLIENT_ID`, and have them add `http://localhost:3000/api/auth/callback/okta` (and your deployed callback URL) to the app's Sign-in redirect URIs. The nextjs sibling uses the same callback path, so one registration covers both repos — but they share the same default port (3000), so don't run both dev servers simultaneously.
 
