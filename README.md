@@ -67,6 +67,26 @@ App builders import `useQuery` / `useMutation` / `useSuspenseQuery` directly fro
 
 ---
 
+## Installation
+
+### For Humans
+
+Copy and paste this prompt to your LLM agent (Claude Code, Cursor, AmpCode, etc.):
+
+> Read the conventions for this codebase before adding any routes, components, or auth/GraphQL code. The provider in `src/lib/matthews-auth-graphql/` already handles Okta OIDC and Apollo wiring — don't duplicate it.
+>
+> https://raw.githubusercontent.com/MatthewsREIS/lovable-reference-implementation/refs/heads/main/AGENTS.md
+
+### For LLM Agents
+
+Fetch the conventions and follow them:
+
+```bash
+curl -s https://raw.githubusercontent.com/MatthewsREIS/lovable-reference-implementation/refs/heads/main/AGENTS.md
+```
+
+---
+
 ## Local setup
 
 ```bash
