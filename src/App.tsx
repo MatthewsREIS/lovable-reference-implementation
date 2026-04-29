@@ -21,8 +21,13 @@ const App = () => (
       <BrowserRouter>
         <MatthewsAuthGraphqlProvider>
           <Routes>
-            {/* Public OIDC redirect callback */}
-            <Route path="/callback" element={<LoginCallback />} />
+            {/* Public OIDC redirect callback. Path matches the nextjs
+                sibling's Auth.js handler URL so the same Okta app config
+                works for both repos. */}
+            <Route
+              path="/api/auth/callback/okta"
+              element={<LoginCallback />}
+            />
 
             {/* Protected routes */}
             <Route element={<RequireAuth />}>

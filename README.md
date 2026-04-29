@@ -77,7 +77,7 @@ npm install
 cp .env.example .env.local
 # edit .env.local — see table below
 
-# Start the dev server (port 8080 — must match VITE_OKTA_REDIRECT_URI)
+# Start the dev server (port 3000 — must match VITE_OKTA_REDIRECT_URI)
 npm run dev
 ```
 
@@ -85,15 +85,15 @@ npm run dev
 |---|---|
 | `VITE_OKTA_ISSUER` | Base Okta domain, e.g. `https://your-org.okta.com` — **no** `/oauth2/default` suffix. Uses the Org Authorization Server. |
 | `VITE_OKTA_CLIENT_ID` | Okta OIDC public client ID. |
-| `VITE_OKTA_REDIRECT_URI` | Where Okta sends the user after consent. Must match the Okta app's Sign-in redirect URI. Locally: `http://localhost:8080/callback`. |
+| `VITE_OKTA_REDIRECT_URI` | Where Okta sends the user after consent. Must match the Okta app's Sign-in redirect URI. Locally: `http://localhost:3000/api/auth/callback/okta` — same path the nextjs sibling uses, so one Okta app config covers both repos. |
 | `VITE_GRAPHQL_API_URL` | Browser-reachable GraphQL endpoint. |
 
-If you don't own the Okta tenant, ask whoever administers it for `VITE_OKTA_ISSUER` and `VITE_OKTA_CLIENT_ID`, and have them add `http://localhost:8080/callback` (and your deployed callback URL) to the app's Sign-in redirect URIs.
+If you don't own the Okta tenant, ask whoever administers it for `VITE_OKTA_ISSUER` and `VITE_OKTA_CLIENT_ID`, and have them add `http://localhost:3000/api/auth/callback/okta` (and your deployed callback URL) to the app's Sign-in redirect URIs. The nextjs sibling uses the same callback path, so one registration covers both repos — but they share the same default port (3000), so don't run both dev servers simultaneously.
 
-Visit `http://localhost:8080`:
+Visit `http://localhost:3000`:
 
 1. `<RequireAuth>` finds no session and redirects to Okta's hosted sign-in page.
-2. After consent you land on `/callback` briefly, then on `/` with the demo page.
+2. After consent you land on `/api/auth/callback/okta` briefly, then on `/` with the demo page.
 3. Open DevTools → Network → `VITE_GRAPHQL_API_URL` request: the `Authorization: Bearer …` header carries the Okta access token.
 
 ---
@@ -124,7 +124,7 @@ For **federated logout** (kiosk/shared-machine scenarios where the SSO session m
 
 | Command | Purpose |
 |---|---|
-| `npm run dev` | Start the Vite dev server on `:8080` |
+| `npm run dev` | Start the Vite dev server on `:3000` |
 | `npm run build` | Production build |
 | `npm run preview` | Preview the production build |
 | `npm run lint` | Run ESLint |
